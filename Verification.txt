@@ -1,0 +1,125 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lean -DwarningAsError=true -o KZ.olean KZ.lean
+Exit code 0
+lean -DwarningAsError=true Audit.lean
+def KZ.OmegaSaturated.{u} : {F : Type u} → [inst : Field F] → ExpMap F → Prop :=
+fun {F} [Field F] E =>
+  ∀ {α : Type} [Fintype α] (b : α → F) {ι : Type} (p : ι → Lang.Formula (Option α)),
+    (∀ (s : Finset ι), ∃ r, ∀ i ∈ s, SatAt E b r (p i)) → ∃ r, ∀ (i : ι), SatAt E b r (p i)
+def KZ.td.{u} : {F : Type u} → [inst : Field F] → [CharZero F] → ExpMap F → {n : ℕ} → (Fin n → F) → Cardinal.{u} :=
+fun {F} [Field F] [CharZero F] E {n} x => Algebra.trdeg ↥(base E) ↥(graphField E x)
+def KZ.ld.{u} : {F : Type u} → [inst : Field F] → [CharZero F] → ExpMap F → {n : ℕ} → (Fin n → F) → ℕ :=
+fun {F} [Field F] [CharZero F] E {n} x => Module.finrank ℚ ↥(Submodule.span ℚ (Set.range fun i => (space E).mkQ (x i)))
+def KZ.delta.{u} : {F : Type u} → [inst : Field F] → [CharZero F] → ExpMap F → {n : ℕ} → (Fin n → F) → ℤ :=
+fun {F} [Field F] [CharZero F] E {n} x => ↑(Cardinal.toNat (td E x)) - ↑(ld E x)
+def KZ.SPOK.{u} : {F : Type u} → [inst : Field F] → [CharZero F] → ExpMap F → Prop :=
+fun {F} [Field F] [CharZero F] E => ∀ (n : ℕ) (x : Fin n → F), 0 ≤ delta E x
+def KZ.Conclusion.{u} : {F : Type u} → [inst : Field F] → [CharZero F] → ExpMap F → F → F → Prop :=
+fun {F} [Field F] [CharZero F] E a r =>
+  E.exp a = 2 ∧
+    r ∈ base E ∧ ∀ (d : ℕ), td E (tuple a r d) ≤ 1 ∧ ld E (tuple a r d) = d + 1 ∧ delta E (tuple a r d) ≤ -↑d
+KZ.choose_params.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) : ∃ t a, t ≠ 0 ∧ E.exp t = 1 ∧ E.exp a = 2
+'KZ.choose_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.clear_kernel.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) {x : F} (hx : x ∈ space E) :
+  ∃ n, n ≠ 0 ∧ E.exp (n • x) = 1
+'KZ.clear_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.eventual_test.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) {t a : F} (ht : E.exp t = 1) (ha : E.exp a = 2)
+  (i : Test) : ∀ᶠ (m : ℕ) in Filter.atTop, Holds E t a (↑m) i
+'KZ.eventual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.formula_rep.{u} {F : Type u} [Field F] (E : ExpMap F) (t a : F) [CharZero F] (i : Test) :
+  ∃ φ, ∀ (r : F), SatAt E (pars t a) r φ ↔ Holds E t a r i
+'KZ.formula_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.td_finite.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) {n : ℕ} (x : Fin n → F) : td E x < Cardinal.aleph0
+'KZ.td_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.graph_eq.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) {t a r : F} (h : Witness E t a r) (d : ℕ) :
+  graphField E (tuple a r d) = (↥(base E))⟮a⟯
+'KZ.graph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.independent.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) {t a r : F} (h : Witness E t a r) (d : ℕ) :
+  LinearIndependent ℚ fun i => (space E).mkQ (tuple a r d i)
+'KZ.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.compute.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) {t a r : F} (h : Witness E t a r) : Conclusion E a r
+'KZ.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.saturated_witness.{u} {F : Type u} [Field F] (E : ExpMap F) [CharZero F] (hs : OmegaSaturated E) :
+  ∃ t a r, Witness E t a r
+'KZ.saturated_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.saturated_bound.{u} {F : Type u} [Field F] (E : ExpMap F) [CharZero F] (hs : OmegaSaturated E) :
+  ∃ a r, Conclusion E a r
+'KZ.saturated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.saturated_not_SPOK.{u} {F : Type u} [Field F] (E : ExpMap F) [CharZero F] (hs : OmegaSaturated E) : ¬SPOK E
+'KZ.saturated_not_SPOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.model_eq.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) (E : ExpMap F) : model (liftExp U E) = ultramodel U E
+'KZ.model_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.sentence_transfer.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) (E : ExpMap F) (φ : Lang.Sentence) :
+  Models (liftExp U E) φ ↔ Models E φ
+'KZ.sentence_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.up_closed.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) [CharZero F] [IsAlgClosed F] : IsAlgClosed (Up U F)
+'KZ.up_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.lift_witness.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) (E : ExpMap F) [CharZero F] (hu : ↑U ≤ Filter.atTop)
+  {t a : F} (tn : t ≠ 0) (ht : E.exp t = 1) (ha : E.exp a = 2) : Witness (liftExp U E) (↑t) (↑a) (index U F)
+'KZ.lift_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.ultrapower_bound.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) (E : ExpMap F) [CharZero F]
+  (hu : ↑U ≤ Filter.atTop) : ∃ a, E.exp a = 2 ∧ Conclusion (liftExp U E) (↑a) (index U F)
+'KZ.ultrapower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.ultrapower_not_SPOK.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) (E : ExpMap F) [CharZero F]
+  (hu : ↑U ≤ Filter.atTop) : ¬SPOK (liftExp U E)
+'KZ.ultrapower_not_SPOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.elementary_countermodel.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) [IsAlgClosed F] :
+  ∃ K x,
+    ∃ (x_1 : CharZero K) (_ : IsAlgClosed K),
+      ∃ D, (∀ (φ : Lang.Sentence), Models D φ ↔ Models E φ) ∧ (∃ a r, Conclusion D a r) ∧ ¬SPOK D
+'KZ.elementary_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.no_axiomatization.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) [IsAlgClosed F] (hE : SPOK E) :
+  ¬∃ T,
+      ∀ (K : Type u) [inst : Field K] [inst_1 : CharZero K] [IsAlgClosed K] (D : ExpMap K), SPOK D ↔ ∀ φ ∈ T, Models D φ
+'KZ.no_axiomatization' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.no_uniform_formula.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) [CharZero F] (E : ExpMap F)
+  (hu : ↑U ≤ Filter.atTop) {t a : F} (tn : t ≠ 0) (ht : E.exp t = 1) (ha : E.exp a = 2) :
+  ¬∃ φ,
+      (∀ (m : ℕ), SatAt E (pars t a) (↑m) φ ↔ PairRel E a ↑m) ∧
+        (SatAt (liftExp U E) (pars ↑t ↑a) (index U F) φ ↔ PairRel (liftExp U E) (↑a) (index U F))
+'KZ.no_uniform_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.index_multiplier.{u} {F : Type u} [Field F] (U : Ultrafilter ℕ) (E : ExpMap F) : multiplier (liftExp U E) (index U F)
+'KZ.index_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.complex_example :
+  IsAlgClosed (Up V₀ ℂ) ∧
+    (∀ (φ : Lang.Sentence), Models (liftExp V₀ cexp) φ ↔ Models cexp φ) ∧
+      Conclusion (liftExp V₀ cexp) (↑(Complex.log 2)) (index V₀ ℂ) ∧ ¬SPOK (liftExp V₀ cexp)
+'KZ.complex_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KZ.standardKernel.{u} : {F : Type u} → [inst : Field F] → ExpMap F → Prop :=
+fun {F} [Field F] E => ∃ t, t ≠ 0 ∧ E.exp t = 1 ∧ ∀ z ∈ ker E, ∃ m, z = m • t
+def KZ.ordinarySC.{u} : {F : Type u} → [inst : Field F] → [CharZero F] → ExpMap F → Prop :=
+fun {F} [Field F] [CharZero F] E =>
+  ∀ (n : ℕ) (x : Fin n → F),
+    Module.finrank ℚ ↥(Submodule.span ℚ (Set.range x)) ≤
+      Cardinal.toNat (Algebra.trdeg ℚ ↥(IntermediateField.adjoin ℚ (Set.range x ∪ Set.range (E.exp ∘ x))))
+KZ.rank_lost.{u_1, u_2} {V : Type u_1} {W : Type u_2} [AddCommGroup V] [AddCommGroup W] [Module ℚ V] [Module ℚ W]
+  (g : V →ₗ[ℚ] W) {n : ℕ} (x : Fin n → V) {t : V} (tn : t ≠ 0) (ht : g t = 0) :
+  Module.finrank ℚ ↥(Submodule.span ℚ (Set.range fun i => g (x i))) + 1 ≤
+    Module.finrank ℚ ↥(Submodule.span ℚ (insert t (Set.range x)))
+'KZ.rank_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.standard_SC_SPOK.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) (hk : standardKernel E)
+  (hsc : ordinarySC E) : SPOK E
+'KZ.standard_SC_SPOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.standard_SC_non_elementary.{u} {F : Type u} [Field F] [CharZero F] (E : ExpMap F) [IsAlgClosed F]
+  (hk : standardKernel E) (hsc : ordinarySC E) :
+  ¬∃ T,
+      ∀ (K : Type u) [inst : Field K] [inst_1 : CharZero K] [IsAlgClosed K] (D : ExpMap K), SPOK D ↔ ∀ φ ∈ T, Models D φ
+'KZ.standard_SC_non_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KZ.cx : (d : ℕ) → Fin (d + 1) → (↑V₀).Germ ℂ :=
+fun d => tuple (↑(Complex.log 2)) (index V₀ ℂ) d
+KZ.exp_ne_zero.{u_1} {F : Type u_1} [Field F] (E : ExpMap F) (x : F) : E.exp x ≠ 0
+'KZ.exp_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.complex_deficit (d : ℕ) :
+  td (liftExp V₀ cexp) (cx d) ≤ 1 ∧ ld (liftExp V₀ cexp) (cx d) = d + 1 ∧ delta (liftExp V₀ cexp) (cx d) ≤ -↑d
+'KZ.complex_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.complex_unbounded (bound : ℤ) : ∃ d, delta (liftExp V₀ cexp) (cx d) < bound
+'KZ.complex_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
+lean -DwarningAsError=true Replay.lean
+LeanChecker.replayFromImports KZ completed.
+Exit code 0
+All 28 axiom dependency reports passed.
+SHA256 KZ.lean  6A1B6205EF54BE82A642DBC02EA1D14F2D4C4B6B97CC28AB829AE75757DD4F3F
+SHA256 Audit.lean  F5CBB0F6E879B01309E612064630312CBA58195F690FD7C9AAAEEB65957C9301
+SHA256 Replay.lean  D34ECAAE80AE434DED7B43186E93A027392B3C8DAE197D60ED7FCA6A60532D4C
