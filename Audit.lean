@@ -1,4 +1,5 @@
-import KZ
+module
+public import KZ
 
 -- Check definitions, declarations and their transitive axiom dependencies.
 open KZ

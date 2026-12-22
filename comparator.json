@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KZ.graph_eq",
+    "KZ.compute",
+    "KZ.saturated_bound",
+    "KZ.saturated_not_SPOK",
+    "KZ.sentence_transfer",
+    "KZ.lift_witness",
+    "KZ.ultrapower_bound",
+    "KZ.ultrapower_not_SPOK",
+    "KZ.td_finite",
+    "KZ.up_closed",
+    "KZ.elementary_countermodel",
+    "KZ.no_axiomatization",
+    "KZ.no_uniform_formula",
+    "KZ.complex_example",
+    "KZ.standard_SC_SPOK",
+    "KZ.standard_SC_non_elementary",
+    "KZ.complex_deficit",
+    "KZ.complex_unbounded"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
