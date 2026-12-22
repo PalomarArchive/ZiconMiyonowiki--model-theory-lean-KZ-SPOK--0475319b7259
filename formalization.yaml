@@ -2,19 +2,7 @@ version: "v0.4"
 project:
   name: "The Schanuel property over the kernel in ultrapowers"
   description: >-
-    In the exponential-ring language, with rational linear dimension taken
-    over the external standard rationals, every ordinarily countably saturated
-    characteristic-zero field with a surjective exponential homomorphism has
-    one pair witnessing unbounded negative predimension over its kernel.
-    Every nonprincipal ultrapower over the natural numbers of such a field has
-    an explicit witness, including the ordinary complex exponential field.
-    For ELA-fields the development proves transfer of sentences, existence of
-    an elementarily equivalent countermodel, and non-elementarity of the
-    printed SPOK property provided a model of SPOK exists. It also proves
-    non-uniformity of the external standard integer relation on the relevant
-    exponential pair and the conditional standard-kernel implication from
-    ordinary Schanuel to SPOK. No claim is made about EAC implying SEAC in
-    the standard complex field.
+    In the exponential-ring language, with rational linear dimension taken over the external standard rationals, every ordinarily countably saturated characteristic-zero field with a surjective exponential homomorphism has one pair witnessing unbounded negative predimension over its kernel. Every nonprincipal ultrapower over the natural numbers of such a field has an explicit witness, including the ordinary complex exponential field. For ELA-fields the development proves transfer of sentences, existence of an elementarily equivalent countermodel, and non-elementarity of the printed SPOK property provided a model of SPOK exists. It also proves non-uniformity of the external standard integer relation on the relevant exponential pair and the conditional standard-kernel implication from ordinary Schanuel to SPOK. No claim is made about EAC implying SEAC in the standard complex field.
   authors:
     - "Haoyu Zeng"
   license: "Apache-2.0"
