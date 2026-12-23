@@ -2,7 +2,7 @@ version: "v0.4"
 project:
   name: "The Schanuel property over the kernel in ultrapowers"
   description: >-
-    In the exponential-ring language, with rational linear dimension taken over the external standard rationals, every ordinarily countably saturated characteristic-zero field with a surjective exponential homomorphism admits fixed parameters a and r such that the predimension over its kernel of each tuple (a, ra, ..., r^d a) is at most -d for every natural number d; in particular the pair (a, ra) already violates SPOK. Every nonprincipal ultrapower over the natural numbers of such a field has an explicit witness, including the ordinary complex exponential field. For ELA-fields the development proves transfer of sentences, existence of an elementarily equivalent countermodel, and non-elementarity of the printed SPOK property provided a model of SPOK exists. It also proves non-uniformity of the external standard integer relation on the relevant exponential pair and the conditional standard-kernel implication from ordinary Schanuel to SPOK. No claim is made about EAC implying SEAC in the standard complex field.
+    In the exponential-ring language, with rational linear dimension taken over the external standard rationals, every ordinarily countably saturated characteristic-zero field with a surjective exponential homomorphism admits fixed parameters a and r such that the predimension over its kernel of each tuple (a, ra, ..., r^d a) is at most -d for every natural number d; in particular the pair (a, ra) already violates SPOK. The same bound holds explicitly in every nonprincipal ultrapower over the natural numbers of a characteristic-zero field with a surjective exponential homomorphism, in particular for ultrapowers of the usual complex exponential field. Every ELA-field embeds elementarily into an ELA-field violating SPOK. If some ELA-field satisfies SPOK, no first-order theory in the exponential-ring language axiomatizes SPOK among ELA-fields in the same Lean universe. The formalization also proves non-uniformity of the external standard integer relation on the relevant exponential pair and the conditional standard-kernel implication from ordinary Schanuel to SPOK. No claim is made about EAC implying SEAC in the standard complex field.
   authors:
     - "Haoyu Zeng"
   license: "Apache-2.0"
@@ -35,9 +35,11 @@ status:
   scope: >-
     The formal comparison selects the kernel-field identity, the numerical
     predimension bounds, ordinary saturation, the ultrapower and elementary
-    countermodel results, the conditional non-axiomatisability statement,
-    and the formula non-uniformity claim. The geometric CIT discussion in
-    the paper is not itself formalized here. Axiomatisability is formulated
+    countermodel results, the diagonal elementary embedding, witnesses
+    over prescribed parameter images, the conditional non-axiomatisability
+    theorems for sets of sentences and Mathlib theories, and the formula
+    non-uniformity claim. The geometric CIT discussion in the paper is
+    outside this comparison. Axiomatisability is formulated
     for ELA-fields in a fixed Lean universe and is conditional on existence
     of a model of printed SPOK. The standard-kernel reduction takes ordinary
     Schanuel as a hypothesis.
@@ -96,4 +98,29 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Arbitrarily negative predimension in the canonical ultrapower."
+    - source: "Formula transfer under the diagonal embedding"
+      lean: "KZ.diagonal_formula"
+      module: "FirstOrderSPOK"
+      status: "proved"
+    - source: "The elementary embedding acts by constant sequences"
+      lean: "KZ.diagonal_apply"
+      module: "FirstOrderSPOK"
+      status: "proved"
+    - source: "Elementary extension with a witness over the images of the chosen parameters"
+      lean: "KZ.elementary_extension_witness"
+      module: "FirstOrderSPOK"
+      status: "proved"
+    - source: "Every ELA-field embeds elementarily into an ELA-field violating SPOK"
+      lean: "KZ.elementary_extension_failure"
+      module: "FirstOrderSPOK"
+      status: "proved"
+    - source: "Transfer of first-order theories to ultrapowers"
+      lean: "KZ.diagonal_theory"
+      module: "FirstOrderSPOK"
+      status: "proved"
+    - source: "Conditional non-axiomatizability for Mathlib theories"
+      lean: "KZ.no_first_order_theory"
+      module: "FirstOrderSPOK"
+      status: "proved"
+      note: "Requires a model of SPOK in the universe under consideration."
 acknowledgements: "Lean 4, Mathlib, ChatGPT, and Codex."

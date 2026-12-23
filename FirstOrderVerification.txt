@@ -1,0 +1,113 @@
+Local check of the combined comparison
+Lean 4.36.0 (Windows x86_64)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+LEAN_PATH included the local build directory and prebuilt dependencies at the lake-manifest.json revisions.
+
+lean -DwarningAsError=true -o Solution.olean Solution.lean
+lean -DwarningAsError=true -o FirstOrderSPOK.olean FirstOrderSPOK.lean
+lean -o Challenge.olean Challenge.lean
+lean -DwarningAsError=true PalomarAudit.lean
+lean -DwarningAsError=true FirstOrderAudit.lean
+
+All five commands exited with code 0. Challenge emitted the expected warnings for
+the 24 statement placeholders. The two proof modules have no placeholders.
+The audit includes the 24 theorems and the diagonalElementary definition.
+
+SHA-256 of the checked files
+3ca2340fb74b9cc9db7d44c9a564049f94446eb09cd4ece1b6dbaf98ee61b13a  Challenge.lean
+bd37edd80b7964691515d26bcfbb1b2430626b3477f1e5f09afbf1242d4ee7bd  Solution.lean
+d3af0cf5d8e23cd9883693a6b7a07926d25130e87407ff37e3a6b93c16ae607e  FirstOrderSPOK.lean
+cc04171834ccb38beaefff683aebf6ef7a844a679d5236c3586f810b799e4af0  PalomarAudit.lean
+8dc401fe4f8937a34865450037c2905fecccb3074321d90e210502d02a6f3562  FirstOrderAudit.lean
+5a23df00e2afaa14699f96127759b447e9f7ddf93295f4c67a697cb237efd70e  comparator.json
+
+PalomarAudit.lean
+'KZ.graph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.saturated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.saturated_not_SPOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.sentence_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.lift_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.ultrapower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.ultrapower_not_SPOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.td_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.up_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.elementary_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.no_axiomatization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.no_uniform_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.complex_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.standard_SC_SPOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.standard_SC_non_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.complex_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.complex_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FirstOrderAudit.lean
+'KZ.diagonal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonalElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonal_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.elementary_extension_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.elementary_extension_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonal_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.no_first_order_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.elementary_extension_witness.{u} {F : Type u} [Field F] [CharZero F] (E : KZ.ExpMap F) [IsAlgClosed F] {t a : F}
+  (tn : t ≠ 0) (ht : E.exp t = 1) (ha : E.exp a = 2) :
+  ∃ K x,
+    ∃ (x_1 : CharZero K) (_ : IsAlgClosed K),
+      ∃ D e r, KZ.Witness D (KZ.eApply E D e t) (KZ.eApply E D e a) r ∧ ¬KZ.SPOK D
+KZ.no_first_order_theory.{u} {F : Type u} [Field F] [CharZero F] (E : KZ.ExpMap F) [IsAlgClosed F] (hE : KZ.SPOK E) :
+  ¬∃ T,
+      ∀ (K : Type u) [inst : Field K] [inst_1 : CharZero K] [IsAlgClosed K] (D : KZ.ExpMap K),
+        KZ.SPOK D ↔ KZ.FOTheoryModels D T
+
+Historical transcript from the standalone supplement at 5bb6a82
+The remaining lines describe the earlier local check before integration.
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Cached Solution.olean imported from Palomar-adaptation with SHA256-identical Solution.lean
+FirstOrderSPOK.lean SHA256=D3AF0CF5D8E23CD9883693A6B7A07926D25130E87407FF37E3A6B93C16AE607E
+lean -DwarningAsError=true -o FirstOrderSPOK.olean FirstOrderSPOK.lean
+'KZ.diagonal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonalElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonal_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.elementary_extension_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.elementary_extension_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonal_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.no_first_order_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.elementary_extension_witness.{u} {F : Type u} [Field F] [CharZero F] (E : KZ.ExpMap F) [IsAlgClosed F] {t a : F}
+  (tn : t ≠ 0) (ht : E.exp t = 1) (ha : E.exp a = 2) :
+  ∃ K x,
+    ∃ (x_1 : CharZero K) (_ : IsAlgClosed K),
+      ∃ D e r, KZ.Witness D (KZ.eApply E D e t) (KZ.eApply E D e a) r ∧ ¬KZ.SPOK D
+KZ.no_first_order_theory.{u} {F : Type u} [Field F] [CharZero F] (E : KZ.ExpMap F) [IsAlgClosed F] (hE : KZ.SPOK E) :
+  ¬∃ T,
+      ∀ (K : Type u) [inst : Field K] [inst_1 : CharZero K] [IsAlgClosed K] (D : KZ.ExpMap K),
+        KZ.SPOK D ↔ KZ.FOTheoryModels D T
+Exit code 0
+
+Separate import audit (stdout collected from completed process; initial PowerShell AppendAllLines call failed, so transcript appended from returned output):
+lean -DwarningAsError=true FirstOrderAudit.lean
+'KZ.diagonal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonalElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonal_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.elementary_extension_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.elementary_extension_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.diagonal_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KZ.no_first_order_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+KZ.elementary_extension_witness.{u} {F : Type u} [Field F] [CharZero F] (E : KZ.ExpMap F) [IsAlgClosed F] {t a : F}
+  (tn : t ≠ 0) (ht : E.exp t = 1) (ha : E.exp a = 2) :
+  ∃ K x,
+    ∃ (x_1 : CharZero K) (_ : IsAlgClosed K),
+      ∃ D e r, KZ.Witness D (KZ.eApply E D e t) (KZ.eApply E D e a) r ∧ ¬KZ.SPOK D
+KZ.no_first_order_theory.{u} {F : Type u} [Field F] [CharZero F] (E : KZ.ExpMap F) [IsAlgClosed F] (hE : KZ.SPOK E) :
+  ¬∃ T,
+      ∀ (K : Type u) [inst : Field K] [inst_1 : CharZero K] [IsAlgClosed K] (D : KZ.ExpMap K),
+        KZ.SPOK D ↔ KZ.FOTheoryModels D T
+Exit code 0
+
+Original 18 comparison declarations protected: git diff --exit-code -- Challenge.lean Solution.lean comparator.json returned 0.
+HEAD remains 5bb6a829d387b5edb9316bc2045e906699dd949a.
+PyYAML 6.0.3 parsed the amended metadata successfully (3 sources); Python tomllib parsed the amended lakefile successfully.
+git diff --check returned no output.
+No sorry/admit/axiom declaration matched in FirstOrderSPOK.lean.
+No git commit, push, or Palomar submission performed.

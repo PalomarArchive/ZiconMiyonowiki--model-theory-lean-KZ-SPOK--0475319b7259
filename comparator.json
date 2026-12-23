@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "solution_module": "FirstOrderSPOK",
   "theorem_names": [
     "KZ.graph_eq",
     "KZ.compute",
@@ -19,7 +19,13 @@
     "KZ.standard_SC_SPOK",
     "KZ.standard_SC_non_elementary",
     "KZ.complex_deficit",
-    "KZ.complex_unbounded"
+    "KZ.complex_unbounded",
+    "KZ.diagonal_formula",
+    "KZ.diagonal_apply",
+    "KZ.elementary_extension_witness",
+    "KZ.elementary_extension_failure",
+    "KZ.diagonal_theory",
+    "KZ.no_first_order_theory"
   ],
   "definition_names": [],
   "permitted_axioms": [

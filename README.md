@@ -23,11 +23,11 @@ $$
 
 The pair $(a,ra)$ already violates SPOK. This result is about an ultrapower and leaves Schanuel's conjecture for the original complex exponential field open.
 
-The same estimate holds in any nonprincipal ultrapower over the natural numbers of an ELA-field and in any ordinarily $\aleph_0$-saturated exponential field of characteristic zero with surjective exponential map. The saturation argument uses one variable over two parameters.
+The same estimate holds in any nonprincipal ultrapower over the natural numbers of a characteristic-zero field with a surjective exponential homomorphism and in any ordinarily $\aleph_0$-saturated exponential field of characteristic zero with surjective exponential map. The saturation argument uses one variable over two parameters.
 
 ## Proof guide
 
-All declarations below are in the `KZ` namespace of [Solution.lean](Solution.lean).
+The declarations in this table are in the `KZ` namespace of [Solution.lean](Solution.lean).
 
 | Mathematical step | Lean declarations |
 | --- | --- |
@@ -49,16 +49,29 @@ The project pins Lean **4.36.0** and Mathlib [`fc4f59e`](https://github.com/lean
 
 ```sh
 lake exe cache get
-lake build KZ
+lake build KZ Challenge FirstOrderSPOK
+lake env lean -DwarningAsError=true PalomarAudit.lean
+lake env lean -DwarningAsError=true FirstOrderAudit.lean
 lake env lean -DwarningAsError=true Audit.lean
 lake env lean -DwarningAsError=true Replay.lean
 ```
 
 - [Audit.lean](Audit.lean) prints definitions, theorem types and the transitive axiom dependencies of 28 declarations. All 28 reports list only `propext`, `Classical.choice` and `Quot.sound`.
-- [Replay.lean](Replay.lean) asks Lean's kernel to replay the compiled declarations of `KZ` in the imported environment. This separate driver calls the toolchain's unsafe IO interface. The proof file does not import the driver.
-- [Verification.txt](Verification.txt) records a clean compilation with warnings treated as errors, the audit, the kernel replay and SHA-256 hashes of the three Lean files. The recorded run used prebuilt dependencies at the pinned revisions via `LEAN_PATH`. The commands in the transcript are the direct Lean equivalents of the Lake commands above.
+- [Replay.lean](Replay.lean) asks Lean's kernel to replay the compiled declarations of `Solution` in the imported environment. This separate driver calls the toolchain's unsafe IO interface. The proof file does not import the driver.
+- [Verification.txt](Verification.txt) records a historical clean compilation of the original main-branch proof before the module port with warnings treated as errors, the audit, the kernel replay and SHA-256 hashes of the three Lean files. The recorded run used prebuilt dependencies at the pinned revisions via `LEAN_PATH`. The commands in the transcript are the direct Lean equivalents of the Lake commands above.
 
+## Palomar comparison
 
-## Palomar snapshot
+[`comparator.json`](comparator.json) selects 24 theorems in one comparison. [`Challenge.lean`](Challenge.lean) states them independently using only Mathlib imports. Its 24 deliberate `sorry` placeholders mark the statements to compare. [`FirstOrderSPOK.lean`](FirstOrderSPOK.lean) publicly imports all 18 original results from [`Solution.lean`](Solution.lean) and proves six further theorems. The original theorem signatures and proofs are unchanged.
 
-The `main` branch is unchanged. This branch contains an independent public mathematical statement in `Challenge.lean`, the complete original proof (ported to Lean modules) in `Solution.lean`, and a compatibility import in `KZ.lean`. The deliberate `sorry` entries in the Challenge are the statements to be compared, not holes in the proof. All 18 compared declarations compiled locally and their axiom audit returned only `propext`, `Classical.choice`, and `Quot.sound`. The independent Palomar verification is not yet claimed. `Verification.txt` is the historical verification of the original main-branch proof, before the module port. `PalomarAudit.lean` reproduces the new axiom audit. The Apache-2.0 license covers this code repository snapshot and does not license any cited paper.
+[`PalomarAudit.lean`](PalomarAudit.lean) audits the original 18 results. [`FirstOrderAudit.lean`](FirstOrderAudit.lean) audits the six additional theorems and the definition of the diagonal embedding. [`FirstOrderVerification.txt`](FirstOrderVerification.txt) records the local checks. The Apache-2.0 licence covers this repository's code. Cited papers retain their own licences.
+
+## Elementary extensions and first-order theories
+
+- `KZ.diagonal_formula`: every first-order formula, including formulas with parameters, is preserved by the diagonal into the ultrapower.
+- `KZ.diagonalElementary`: the diagonal is a Mathlib `Language.ElementaryEmbedding`.
+- `KZ.elementary_extension_witness`: for any ELA-field and specified nonzero kernel element t and logarithm a of 2, there is an elementary embedding into an ELA-field in the same Lean universe, and an element r satisfying the full witness conditions over the images of t and a; that extension fails SPOK.
+- `KZ.elementary_extension_failure`: every ELA-field embeds elementarily into an ELA-field violating SPOK.
+- `KZ.diagonal_theory` and `KZ.no_first_order_theory`: actual Mathlib theory satisfaction is preserved by the diagonal. Given one SPOK ELA-field, no first-order exponential-ring theory axiomatizes SPOK among all ELA-fields in that fixed Lean universe.
+
+The last non-axiomatizability theorem requires an initial SPOK model. The external existence theorem of Bays and Kirby (Theorem 9.1, cited in the metadata) supplies this input at paper level together with the original formal `KZ.standard_SC_SPOK` result; that existence theorem is not formalized here. No existence axiom is added. There is no claim that the complex-field EAC-to-SEAC implication is false.

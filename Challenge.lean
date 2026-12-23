@@ -5,6 +5,7 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.ModelTheory.Ultraproducts
+public import Mathlib.ModelTheory.ElementaryMaps
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
@@ -358,6 +359,79 @@ theorem complex_deficit (d : ℕ) :
 theorem complex_unbounded (bound : ℤ) :
     ∃ d : ℕ, delta (liftExp V₀ cexp) (cx d) < bound
   := by sorry
+
+end KZ
+end
+
+/-! Elementary embeddings and satisfaction of arbitrary theories. -/
+noncomputable section
+
+open FirstOrder FirstOrder.Language Filter
+open scoped FirstOrder
+
+namespace KZ
+universe u v
+attribute [local instance] upField upChar
+variable {F : Type u} [Field F] [CharZero F]
+
+/-- Realization with the canonical exponential-ring structure. -/
+def FORealize (E : ExpMap F) {α : Type v} (φ : Lang.Formula α) (x : α → F) : Prop :=
+  letI := model E
+  φ.Realize x
+
+omit [CharZero F] in
+/-- The diagonal preserves all formulas, including formulas with parameters. -/
+theorem diagonal_formula (U : Ultrafilter ℕ) (E : ExpMap F) {α : Type v}
+    (φ : Lang.Formula α) (x : α → F) :
+    FORealize (liftExp U E) φ (fun i => (↑(x i) : Up U F)) ↔ FORealize E φ x := by sorry
+
+/-- Elementary embeddings in the exponential-ring language. -/
+abbrev ExpElementaryEmbedding {K : Type u} [Field K] [CharZero K]
+    (E : ExpMap F) (D : ExpMap K) :=
+  @Language.ElementaryEmbedding Lang F K (model E) (model D)
+
+/-- The diagonal embedding sends each element to its constant sequence. -/
+def diagonalElementary (U : Ultrafilter ℕ) (E : ExpMap F) :
+    ExpElementaryEmbedding E (liftExp U E) := by
+  letI := model E
+  letI := model (liftExp U E)
+  exact { toFun := fun x => ↑x
+          map_formula' := fun _ φ x => diagonal_formula U E φ x }
+
+/-- Apply the elementary embedding with both structures explicitly supplied. -/
+def eApply {K : Type u} [Field K] [CharZero K] (E : ExpMap F) (D : ExpMap K)
+    (e : ExpElementaryEmbedding E D) (x : F) : K :=
+  @Language.ElementaryEmbedding.toFun Lang F K (model E) (model D) e x
+
+@[simp] theorem diagonal_apply (U : Ultrafilter ℕ) (E : ExpMap F) (x : F) :
+    eApply E (liftExp U E) (diagonalElementary U E) x = (↑x : Up U F) := by sorry
+
+/-- A witness over the images of the prescribed kernel element and logarithm of two. -/
+theorem elementary_extension_witness (E : ExpMap F) [IsAlgClosed F]
+    {t a : F} (tn : t ≠ 0) (ht : E.exp t = 1) (ha : E.exp a = 2) :
+    ∃ (K : Type u) (_ : Field K) (_ : CharZero K) (_ : IsAlgClosed K)
+      (D : ExpMap K) (e : ExpElementaryEmbedding E D) (r : K),
+      Witness D (eApply E D e t) (eApply E D e a) r ∧ ¬ SPOK D := by sorry
+
+/-- The existential extension statement itself requires no SPOK premise. -/
+theorem elementary_extension_failure (E : ExpMap F) [IsAlgClosed F] :
+    ∃ (K : Type u) (_ : Field K) (_ : CharZero K) (_ : IsAlgClosed K)
+      (D : ExpMap K), Nonempty (ExpElementaryEmbedding E D) ∧ ¬ SPOK D := by sorry
+
+/-- Mathlib theory satisfaction, not an abstract transfer predicate. -/
+def FOTheoryModels (E : ExpMap F) (T : Lang.Theory) : Prop :=
+  letI := model E
+  F ⊨ T
+
+theorem diagonal_theory (U : Ultrafilter ℕ) (E : ExpMap F) (T : Lang.Theory) :
+    FOTheoryModels (liftExp U E) T ↔ FOTheoryModels E T := by sorry
+
+/-- If the printed SPOK class is nonempty among ELA-fields in universe u,
+no first-order exponential-ring theory axiomatizes it. -/
+theorem no_first_order_theory (E : ExpMap F) [IsAlgClosed F] (hE : SPOK E) :
+    ¬ ∃ T : Lang.Theory,
+      ∀ (K : Type u) [Field K] [CharZero K] [IsAlgClosed K] (D : ExpMap K),
+        SPOK D ↔ FOTheoryModels D T := by sorry
 
 end KZ
 end
