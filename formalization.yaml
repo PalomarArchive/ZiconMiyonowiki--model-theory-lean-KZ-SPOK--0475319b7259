@@ -2,7 +2,7 @@ version: "v0.4"
 project:
   name: "The Schanuel property over the kernel in ultrapowers"
   description: >-
-    In the exponential-ring language, with rational linear dimension taken over the external standard rationals, every ordinarily countably saturated characteristic-zero field with a surjective exponential homomorphism has one pair witnessing unbounded negative predimension over its kernel. Every nonprincipal ultrapower over the natural numbers of such a field has an explicit witness, including the ordinary complex exponential field. For ELA-fields the development proves transfer of sentences, existence of an elementarily equivalent countermodel, and non-elementarity of the printed SPOK property provided a model of SPOK exists. It also proves non-uniformity of the external standard integer relation on the relevant exponential pair and the conditional standard-kernel implication from ordinary Schanuel to SPOK. No claim is made about EAC implying SEAC in the standard complex field.
+    In the exponential-ring language, with rational linear dimension taken over the external standard rationals, every ordinarily countably saturated characteristic-zero field with a surjective exponential homomorphism admits fixed parameters a and r such that the predimension over its kernel of each tuple (a, ra, ..., r^d a) is at most -d for every natural number d; in particular the pair (a, ra) already violates SPOK. Every nonprincipal ultrapower over the natural numbers of such a field has an explicit witness, including the ordinary complex exponential field. For ELA-fields the development proves transfer of sentences, existence of an elementarily equivalent countermodel, and non-elementarity of the printed SPOK property provided a model of SPOK exists. It also proves non-uniformity of the external standard integer relation on the relevant exponential pair and the conditional standard-kernel implication from ordinary Schanuel to SPOK. No claim is made about EAC implying SEAC in the standard complex field.
   authors:
     - "Haoyu Zeng"
   license: "Apache-2.0"
@@ -24,6 +24,13 @@ sources:
     location: "https://arxiv.org/abs/1108.1075v2"
     relationship: "background"
     note: "Uses the printed definition in Sections 1.2 and 2.2; addresses the elementary-transfer issue, not the complex-field SEAC implication."
+  - title: "Pseudo-exponential maps, variants, and quasiminimality"
+    authors: ["Martin Bays", "Jonathan Kirby"]
+    id: "arXiv:1512.04262v3"
+    type: "article"
+    location: "https://doi.org/10.2140/ant.2018.12.493"
+    relationship: "background"
+    note: "Theorem 9.1 is cited in the README for the external existence result supplying a model with standard kernel and ordinary Schanuel property. This existence theorem is outside the formal comparison; no existence axiom is added to the Lean proof."
 status:
   scope: >-
     The formal comparison selects the kernel-field identity, the numerical
